@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SITTA - Stok Bahan Ajar | Universitas Terbuka</title>
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <h1>📚 SITTA - Stok Bahan Ajar & Tracking DO</h1>
+        <p>Sistem Informasi Pemesanan Bahan Ajar - Universitas Terbuka</p>
+      </header>
+
+      <main class="app-main">
+        <!-- Page Navigation Tabs -->
+        <div class="page-tabs">
+          <button :class="['page-tab-btn', { active: activePage === 'stok' }]" @click="activePage = 'stok'">📦 Stok Bahan Ajar</button>
+          <button :class="['page-tab-btn', { active: activePage === 'tracking' }]" @click="activePage = 'tracking'">🚚 Tracking DO</button>
+        </div>
+
+        <!-- STOK PAGE -->
+        <div v-show="activePage === 'stok'">
+          <!-- Stock Filter Component -->
+          <stock-filter
+            :upbjj-list="upbjjList"
+            :kategori-list="kategoriList"
+            :available-kategori="availableKategori"
+            @filter-change="handleFilterChange"
+            @sort-change="handleSortChange"
+            @reorder-toggle="handleReorderToggle"
+            @reset-filters="handleResetFilters"
+          >
+          </stock-filter>
+
+          <!-- Stock Table Component -->
+          <stock-table :items="filteredStok" :loading="loading" @edit="handleEdit" @delete="handleDelete"> </stock-table>
+
+          <!-- Modal Component -->
+          <app-modal :show="showModal" :title="modalTitle" @close="closeModal">
+            <stock-form :form-data="formData" :errors="errors" :upbjj-list="upbjjList" :kategori-list="kategoriList" :available-kategori="availableKategori" @save="handleSave" @cancel="closeModal"> </stock-form>
+          </app-modal>
+
+          <!-- Action Button -->
+          <div class="action-buttons">
+            <button class="btn btn-primary" @click="openAddModal">➕ Tambah Data Baru</button>
+          </div>
+        </div>
+
+        <!-- TRACKING PAGE -->
+        <div v-show="activePage === 'tracking'">
+          <do-tracking :pengiriman-list="pengirimanList" :paket-list="paketList"> </do-tracking>
+        </div>
+      </main>
+    </div>
+
+    <!-- ============ SCRIPT LOADING ORDER ============ -->
+    <!-- 1. Vue.js Framework -->
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.7.14/dist/vue.js"></script>
+
+    <!-- 2. Services (Data layer) -->
+    <script src="js/services/api.js"></script>
+
+    <!-- 3. Components (HARUS sebelum app.js) -->
+    <!-- Status Badge Component -->
+    <script src="js/components/status-badge.js"></script>
+
+    <!-- Modal Component -->
+    <script src="js/components/app-modal.js"></script>
+
+    <!-- Stock Components -->
+    <script src="js/components/stock-filter.js"></script>
+    <script src="js/components/stock-form.js"></script>
+    <script src="js/components/stock-table.js"></script>
+
+    <!-- Tracking Component 050629459-->
+    <script src="js/components/do-tracking.js"></script>
+
+    <!-- 4. Root Vue Instance (PALING AKHIR) -->
+    <script src="js/app.js"></script>
+  </body>
+</html>
